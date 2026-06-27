@@ -1,0 +1,25 @@
+{
+  "timezone": "Asia/Shanghai",
+  "runMinute": 10,
+  "runTimes": [
+    "08:05",
+    "09:05",
+    "10:05"
+  ],
+  "loginTimeoutMinutes": 10,
+  "browserProfile": "%USERPROFILE%\\.live-inventory-monitor\\profiles\\buyin-4962b783",
+  "buyinLoginUrl": "https://buyin.jinritemai.com/mpa/account/login?log_out=1&type=24",
+  "buyinLiveControlUrl": "https://buyin.jinritemai.com/dashboard/live/control?",
+  "dingtalk": {
+    "enabled": true,
+    "webhook": "",
+    "secret": ""
+  },
+  "productNameRules": [
+    { "match": "冰雷", "name": "冰雷" },
+    { "match": "四代轻锋短裤", "name": "四代轻锋短裤" },
+    { "match": "秘战", "name": "秘战" },
+    { "match": "战凌", "name": "战凌" }
+  ],
+  "maxPages": 90
+}

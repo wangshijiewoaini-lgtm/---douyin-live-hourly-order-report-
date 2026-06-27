@@ -1,0 +1,55 @@
+{
+  "name": "hourly-order-report-1-0",
+  "version": "1.0.0",
+  "description": "小时订单报1.0",
+  "main": "electron-main.js",
+  "scripts": {
+    "app": "node src/server.js",
+    "desktop": "electron .",
+    "dist": "electron-builder --win nsis",
+    "once": "node src/index.js --once",
+    "schedule": "node src/server.js",
+    "dry-run": "node src/index.js --dry-run",
+    "check": "node --check src/index.js && node --check src/server.js && node --check electron-main.js && node --check electron-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.61.1"
+  },
+  "devDependencies": {
+    "electron": "^42.5.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.longya.hourly-order-report",
+    "productName": "小时订单报1.0",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "electron-server.js",
+      "src/**/*",
+      "public/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "config.example.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "小时订单报1.0"
+    }
+  }
+}

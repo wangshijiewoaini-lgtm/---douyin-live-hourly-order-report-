@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小时订单报1.0</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="appHeader">
+        <div class="titleBlock">
+          <span class="eyebrow">巨量百应 · 钉钉播报</span>
+          <h1>小时订单报1.0</h1>
+          <p>自动进入直播大屏，汇总上一个整点小时订单，生成商品件数、金额和总 GMV。</p>
+        </div>
+        <div class="statusCluster">
+          <span id="statusBadge" class="statusBadge">空闲</span>
+          <span id="nextRun" class="nextRun"></span>
+        </div>
+      </header>
+
+      <section class="commandBar">
+        <div class="commandGroup">
+          <button id="runNow" class="btn primary">正式运行</button>
+          <button id="dryRun" class="btn">只读测试</button>
+          <button id="testDingTalk" class="btn">检查钉钉</button>
+          <button id="stopRun" class="btn danger">停止任务</button>
+        </div>
+        <div class="commandGroup secondary">
+          <button id="startSchedule" class="btn">启用定时</button>
+          <button id="stopSchedule" class="btn">停止定时</button>
+          <button id="enableStartup" class="btn">开机启动</button>
+          <button id="disableStartup" class="btn">关闭开机</button>
+          <button id="clearLogs" class="btn ghost">清空日志</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="configForm" class="configPanel">
+          <div class="sectionHeader">
+            <div>
+              <h2>配置</h2>
+              <p>登录入口只在未登录时使用；正常运行优先打开中控台。</p>
+            </div>
+            <button type="submit" class="btn primary compact">保存</button>
+          </div>
+
+          <label class="field">
+            <span>百应登录入口</span>
+            <input name="buyinLoginUrl" autocomplete="off">
+            <small>检测到未登录时，应用会打开这里并等待你登录。</small>
+          </label>
+
+          <label class="field">
+            <span>百应直播中控台入口</span>
+            <input name="buyinLiveControlUrl" autocomplete="off">
+          </label>
+
+          <div class="fieldGrid">
+            <label class="field">
+              <span>每小时第几分钟运行</span>
+              <input name="runMinute" type="number" min="0" max="59">
+              <small>未设置自定义时间时使用。</small>
+            </label>
+            <label class="field">
+              <span>登录等待分钟</span>
+              <input name="loginTimeoutMinutes" type="number" min="1" max="60">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>自定义运行时间</span>
+            <input name="runTimesText" type="hidden">
+            <div id="timeChips" class="timeChips"></div>
+            <div class="timeAdd">
+              <input id="timeInput" type="time" value="09:00">
+              <button id="addTime" class="btn compact" type="button">添加时间</button>
+            </div>
+            <small>按设定时间往前推 1 小时。17:30 运行时，汇总 16:30-17:30。</small>
+          </label>
+
+          <label class="field">
+            <span>百应浏览器资料目录</span>
+            <input name="browserProfile" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span>商品名称归类</span>
+            <textarea name="productNameRulesText" class="shortText" rows="8"></textarea>
+            <small>一行一个规则，例如：冰雷 => 冰雷。订单标题包含左边文字时，报表显示右边名称。</small>
+          </label>
+
+          <label class="switchLine">
+            <input name="dingtalkEnabled" type="checkbox">
+            <span>启用钉钉播报</span>
+          </label>
+
+          <div class="fieldGrid">
+            <label class="field">
+              <span>钉钉机器人 Webhook</span>
+              <input name="dingtalkWebhook" placeholder="已配置时可留空" autocomplete="off">
+              <small id="webhookState"></small>
+            </label>
+            <label class="field">
+              <span>钉钉机器人 Secret</span>
+              <input name="dingtalkSecret" placeholder="已配置时可留空" autocomplete="off">
+              <small id="secretState"></small>
+            </label>
+          </div>
+        </form>
+
+        <section class="runPanel">
+          <div class="sectionHeader">
+            <div>
+              <h2>运行状态</h2>
+              <p>页面打开时应用服务正在运行，关闭服务窗口后定时会停止。</p>
+            </div>
+            <span id="startupState" class="startupText">开机启动：读取中</span>
+          </div>
+
+          <div class="summaryStrip">
+            <div>
+              <span>统计口径</span>
+              <strong>运行时间前 1 小时</strong>
+              <small>17:30 = 16:30-17:30</small>
+            </div>
+            <div>
+              <span>流程</span>
+              <strong>百应 · 大屏 · 订单 · 钉钉</strong>
+              <small>未登录时才等待登录</small>
+            </div>
+            <div>
+              <span>钉钉</span>
+              <strong>独立连通性检查</strong>
+              <small>不会抓取订单</small>
+            </div>
+          </div>
+
+          <div class="logHeader">
+            <span>运行日志</span>
+            <span>实时刷新</span>
+          </div>
+          <pre id="logs" class="logs"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
